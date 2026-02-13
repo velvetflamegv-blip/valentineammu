@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffebee;
+            color: #d32f2f;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        img {
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        #yes {
+            background-color: #4caf50;
+            color: white;
+        }
+        #no {
+            background-color: #f44336;
+            color: white;
+            position: relative; /* Changed to relative for smoother movement within container */
+        }
+        #question, #success {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        #success {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="question">
+        <img src="https://digitalmomblog.b-cdn.net/wp-content/uploads/2017/02/funny-will-you-be-my-valentine-meme.jpeg" alt="Funny Valentine Meme">
+        <h1>Will you be my valentine?</h1>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div id="success">
+        <h1>Yehh Ammu is my valentine!</h1>
+        <img src="https://i.ytimg.com/vi/74EOjyseccc/maxresdefault.jpg" alt="Funny Puppy Image">
+    </div>
+
+    <script>
+        document.getElementById('yes').addEventListener('click', function() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        });
+
+        const noBtn = document.getElementById('no');
+        noBtn.addEventListener('mouseover', function() {
+            // Move to a random position within the viewport
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+    </script>
+</body>
+</html>
